@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="프리랜서 견적·계약서 위험조항 스캔과 셀러 실마진 계산을 한 화면에서. 회원가입·설치 없이 브라우저에서 바로 쓰는 무료 웹툴." />
+    <title>프리랜서·셀러 올인원 웹툴 — 견적서 · 계약서 스캔 · 실마진 계산</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 바로 가기</a>
+
+    <header class="hero">
+      <div class="wrap hero-in">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">₩</div>
+          <div>
+            <p class="eyebrow">설치 없이 브라우저에서 바로</p>
+            <h1>프리랜서·셀러 올인원 웹툴</h1>
+            <p class="lead">계약서 위험조항 스캔 · 견적 초안 생성 · 스마트스토어/쿠팡 실마진 계산을 한 화면에서</p>
+          </div>
+        </div>
+        <div class="plan-box">
+          <span class="plan-badge" id="licenseBadge">FREE</span>
+          <p class="plan-status" id="licenseStatus">무료 플랜 · 오늘 사용 0회</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs wrap" role="tablist" aria-label="도구 선택">
+      <button type="button" class="tab active" id="tabMargin" role="tab" aria-selected="true" aria-controls="panel-margin">
+        <b>실마진 계산기</b><span>판매가 → 순수익</span>
+      </button>
+      <button type="button" class="tab" id="tabScan" role="tab" aria-selected="false" aria-controls="panel-scan">
+        <b>계약서 스캐너</b><span>위험조항 5종</span>
+      </button>
+      <button type="button" class="tab" id="tabQuote" role="tab" aria-selected="false" aria-controls="panel-quote">
+        <b>견적 초안 생성</b><span>문의 → 답장</span>
+      </button>
+    </nav>
+
+    <main id="main" class="wrap">
+
+      <!-- ===================== 1. 실마진 계산기 ===================== -->
+      <section class="panel active" id="panel-margin" role="tabpanel" aria-labelledby="tabMargin">
+        <div class="panel-head">
+          <h2>실마진 계산기</h2>
+          <p>판매가·원가·배송비를 넣으면 플랫폼 수수료와 부가세를 뺀 순수익이 바로 나옵니다.</p>
+        </div>
+
+        <div class="lock" id="marginLock" hidden>
+          <div>
+            <b>오늘 무료 계산 횟수를 모두 사용했어요.</b>
+            <span>Pro 라이선스를 활성화하면 횟수 제한 없이 계산하고 CSV를 복사할 수 있어요.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="presets" role="group" aria-label="수수료 프리셋">
+            <button type="button" class="chip" data-preset="smartstore">스마트스토어 <b>2.73%</b></button>
+            <button type="button" class="chip" data-preset="direct">직접유입 <b>0.91%</b></button>
+            <button type="button" class="chip" data-preset="coupang">쿠팡 <b>10.8%</b></button>
+            <button type="button" class="chip" data-preset="custom">직접입력</button>
+          </div>
+
+          <div class="custom-row" id="customRow" hidden>
+            <label for="customFee">수수료율 (%)</label>
+            <input id="customFee" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="예: 5.5" />
+          </div>
+
+          <div class="grid">
+            <label class="field">
+              <span>판매가 (부가세 포함)</span>
+              <div class="input-wrap"><input id="salePrice" type="number" min="0" step="100" inputmode="numeric" placeholder="예: 29900" /><em>원</em></div>
+            </label>
+            <label class="field">
+              <span>도매 원가 (부가세 포함)</span>
+              <div class="input-wrap"><input id="cost" type="number" min="0" step="100" inputmode="numeric" placeholder="예: 12500" /><em>원</em></div>
+            </label>
+            <label class="field">
+              <span>배송비 (내가 부담)</span>
+              <div class="input-wrap"><input id="shipping" type="number" min="0" step="100" inputmode="numeric" placeholder="예: 3000" /><em>원</em></div>
+            </label>
+          </div>
+
+          <div class="vat-row">
+            <span class="row-label">부가세</span>
+            <div class="segmented" role="radiogroup" aria-label="부가세 유형">
+              <button type="button" class="seg active" data-vat="general" role="radio" aria-checked="true">일반과세</button>
+              <button type="button" class="seg" data-vat="simplified" role="radio" aria-checked="false">간이과세</button>
+            </div>
+          </div>
+          <p class="hint" id="vatHint">일반과세: (판매가 − 원가 − 배송비) ÷ 11을 부가세로 납부한다고 단순화했어요.</p>
+        </div>
+
+        <div class="result" id="resultCard" aria-live="polite">
+          <div class="result-head">
+            <span>예상 순수익</span>
+            <span class="badge-fee" id="presetBadge">스마트스토어 2.73%</span>
+          </div>
+          <div class="result-main">
+            <strong id="netProfit">0원</strong>
+            <span class="margin" id="marginRate">0.0%</span>
+          </div>
+          <div class="breakdown">
+            <div><span>플랫폼 수수료</span><b id="feeAmount">0원</b></div>
+            <div><span>부가세</span><b id="vatAmount">0원</b></div>
+            <div><span>원가 + 배송비</span><b id="costTotal">0원</b></div>
+          </div>
+          <p class="warn" id="lossWarning" hidden>적자예요. 판매가·원가를 다시 확인해 보세요.</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="copyCsvBtn">CSV 한 줄 복사</button>
+          <button type="button" class="btn ghost" id="saveBtn">기본값으로 저장</button>
+        </div>
+        <p class="csv-cols">컬럼: 프리셋, 판매가, 도매원가, 배송비, 수수료율(%), 부가세구분, 부가세, 순수익, 마진율(%)</p>
+        <p class="note">※ 판매가·원가·배송비는 모두 부가세 포함 금액으로 보고 계산합니다. 실제 정산은 옵션·쿠폰·광고비·반품에 따라 달라질 수 있는 참고용 추정치입니다.</p>
+      </section>
+
+      <!-- ===================== 2. 계약서 스캐너 ===================== -->
+      <section class="panel" id="panel-scan" role="tabpanel" aria-labelledby="tabScan" hidden>
+        <div class="panel-head">
+          <h2>계약서 위험조항 스캐너</h2>
+          <p>계약서·업무 위탁 계약 조항을 붙여넣으면 프리랜서에게 불리한 5가지 패턴을 찾아 수정 요청 문구까지 만들어 줍니다.</p>
+        </div>
+
+        <div class="lock" id="scanLock" hidden>
+          <div>
+            <b>오늘 무료 스캔 횟수를 모두 사용했어요.</b>
+            <span>Pro 라이선스를 활성화하면 횟수 제한 없이 스캔할 수 있어요.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <label class="field block">
+            <span>계약서 조항 붙여넣기</span>
+            <textarea id="contractText" rows="8" placeholder="예) 제5조 지식재산권 일체는 갑에게 귀속된다. 대금은 검수 완료 후 90일 이내 지급한다. 갑은 언제든지 해지할 수 있다."></textarea>
+          </label>
+          <div class="actions">
+            <button type="button" class="btn primary" id="scanBtn">위험조항 스캔</button>
+            <button type="button" class="btn ghost" id="scanClearBtn">지우기</button>
+            <button type="button" class="btn ghost" id="scanSampleBtn">예시 조항 넣기</button>
+          </div>
+          <p class="note">입력한 조항은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p>
+        </div>
+
+        <div id="scanResults" hidden>
+          <div class="scan-head">
+            <h3>스캔 결과</h3>
+            <span class="count-badge" id="scanBadge">0건</span>
+          </div>
+          <div class="highlight" id="highlightBox" aria-label="표시된 원문"></div>
+          <div class="findings" id="findings"></div>
+          <p class="disclaimer">※ 이 도구는 일반적인 패턴만 확인하는 참고용 도구이며 법률 자문이 아닙니다. 금액이 큰 계약은 전문가 검토를 권합니다.</p>
+        </div>
+
+        <div class="card empty-card" id="scanEmpty">
+          <b>스캔 전</b>
+          <p>조항을 붙여넣고 <em>위험조항 스캔</em>을 누르면 결과가 여기에 표시됩니다.</p>
+          <ul class="rule-list">
+            <li>무제한 수정·시안 변경</li>
+            <li>과도한 지체상금·손해배상</li>
+            <li>일방적 해지·종료</li>
+            <li>지연 정산 (Net-30 이상)</li>
+            <li>전면적 지식재산권 귀속</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== 3. 견적 초안 생성 ===================== -->
+      <section class="panel" id="panel-quote" role="tabpanel" aria-labelledby="tabQuote" hidden>
+        <div class="panel-head">
+          <h2>견적 답장 초안 생성</h2>
+          <p>고객 문의를 붙여넣으면 예산·일정·작업 범위를 읽어 정리하고, 내 단가·기간을 넣은 답장 초안을 만들어 줍니다.</p>
+        </div>
+
+        <div class="lock" id="quoteLock" hidden>
+          <div>
+            <b>오늘 무료 초안 생성 횟수를 모두 사용했어요.</b>
+            <span>Pro 라이선스를 활성화하면 횟수 제한 없이 초안을 만들 수 있어요.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">내 프로필</h3>
+          <div class="grid">
+            <label class="field"><span>이름 / 활동명</span><input id="pName" type="text" placeholder="예: 박상호" autocomplete="name" /></label>
+            <label class="field"><span>기본 단가</span><input id="pRate" type="text" placeholder="예: 랜딩페이지 150만 원부터" /></label>
+            <label class="field"><span>작업 기간</span><input id="pDuration" type="text" placeholder="예: 착수 후 2주" /></label>
+            <label class="field"><span>관련 경험 (선택)</span><input id="pPortfolio" type="text" placeholder="예: 쇼핑몰 랜딩 12건 제작" /></label>
+            <label class="field"><span>말투</span>
+              <select id="pTone">
+                <option value="polite">정중하게</option>
+                <option value="concise">간결하게</option>
+                <option value="friendly">친근하게</option>
+              </select>
+            </label>
+            <label class="field"><span>서명 (선택)</span><input id="pSignature" type="text" placeholder="예: 박상호 드림 · 010-0000-0000" /></label>
+          </div>
+          <p class="hint">프로필은 이 브라우저에만 저장됩니다.</p>
+        </div>
+
+        <div class="card">
+          <label class="field block">
+            <span>고객 문의 내용</span>
+            <textarea id="inquiryText" rows="7" placeholder="고객이 보낸 메일·메시지를 그대로 붙여넣으세요. 예) 안녕하세요, 쇼핑몰 랜딩페이지를 다음 달 15일까지 예산 200만 원으로 제작하고 싶습니다."></textarea>
+          </label>
+          <div class="actions">
+            <button type="button" class="btn primary" id="quoteBtn">견적 답장 초안 생성</button>
+            <button type="button" class="btn ghost" id="quoteSampleBtn">예시 문의 넣기</button>
+          </div>
+        </div>
+
+        <div id="quoteResult" hidden>
+          <div class="scan-head">
+            <h3>초안</h3>
+            <button type="button" class="btn primary small" id="copyQuoteBtn">복사</button>
+          </div>
+          <textarea id="quoteOutput" class="output" rows="18" aria-label="생성된 견적 답장 초안"></textarea>
+          <p class="note">문의에서 읽은 예산·일정은 추정입니다. 보내기 전에 금액과 일정을 직접 확인하세요.</p>
+        </div>
+      </section>
+
+      <!-- ===================== 라이선스 ===================== -->
+      <section class="card license-card" id="licenseCard">
+        <div class="license-head">
+          <span class="license-title">라이선스 · 무료 한도</span>
+          <span class="usage" id="usageSummary">무료 · 오늘 스캔 0/3 · 견적 0/2 · 마진 0/10</span>
+        </div>
+        <p class="license-status" id="licenseStatusLong">무료 플랜으로 사용 중이에요. 한도 안에서는 모두 무료입니다.</p>
+        <div class="license-row">
+          <input id="licenseKeyInput" type="text" placeholder="라이선스 키 입력 (예: ZSK1-XXXX-XXXX-XX)" autocomplete="off" spellcheck="false" />
+          <button type="button" class="btn primary small" id="licenseActivateBtn">활성화</button>
+        </div>
+        <div class="license-actions">
+          <button type="button" class="link-btn" id="licenseVerifyBtn">상태 확인</button>
+          <button type="button" class="link-btn" id="licenseDeactivateBtn" hidden>라이선스 해제</button>
+          <button type="button" class="link-btn" id="licenseBuyBtn">Pro 구매하기</button>
+        </div>
+        <p class="license-msg" id="licenseMsg" hidden></p>
+        <p class="note">라이선스는 이 브라우저에만 저장됩니다(localStorage). 다른 기기에서 쓰려면 그 기기에서도 키를 입력하세요.</p>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p><b>모든 계산·스캔은 브라우저 안에서만 처리됩니다.</b> 입력한 계약서·문의·가격은 서버로 보내지 않고, 이 기기의 브라우저 저장소에만 남습니다.</p>
+        <p>© 2026 프리랜서·셀러 올인원 웹툴 · 문의 psh4092@gmail.com</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
