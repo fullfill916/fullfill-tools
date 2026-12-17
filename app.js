@@ -28,7 +28,7 @@
     /* 라이선스 검증 서버(선택). 예: 'https://license-worker.내서브도메인.workers.dev/verify' */
     LICENSE_API_URL: '',
     /* Pro 구매 페이지(크몽·Gumroad 상품 URL). 비워 두면 "준비 중" 안내만 표시 */
-    BUY_URL: '',
+    BUY_URL: 'https://kmong.com/gig/930412',
 
     /* 오프라인 키: ZSK1-XXXX-XXXX-XX (payload 8자 + 체크섬 2자) */
     KEY_PREFIX: 'ZSK1',
