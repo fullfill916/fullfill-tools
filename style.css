@@ -65,6 +65,17 @@ h1, h2, h3, b, strong { letter-spacing: -0.01em; }
 .eyebrow { margin: 0 0 2px; font-size: 12.5px; color: #b9c6ea; letter-spacing: 0.02em; }
 .hero h1 { margin: 0; font-size: 24px; line-height: 1.3; }
 .lead { margin: 6px 0 0; font-size: 13.5px; color: #c7d1ec; }
+.hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.lang-switch {
+  display: inline-flex; background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; padding: 3px;
+}
+.lang-btn {
+  cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 700;
+  background: transparent; color: #dbe3f7; border: 0; border-radius: 999px; padding: 4px 12px;
+}
+.lang-btn.active { background: #fff; color: #1d2b56; }
+.lang-btn:hover:not(.active) { color: #fff; }
 .plan-box {
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -179,6 +190,9 @@ textarea { resize: vertical; min-height: 90px; }
 .btn.ghost:hover { border-color: #b9c1d2; }
 .btn.small { padding: 7px 12px; font-size: 13px; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+a.btn.ghost { color: var(--ink-2); }
+a.btn.ghost:hover { border-color: #b9c1d2; background: #f8fafc; }
 .link-btn {
   cursor: pointer; font: inherit; font-size: 13px; color: var(--brand-ink);
   background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px;
@@ -245,6 +259,22 @@ textarea { resize: vertical; min-height: 90px; }
 .license-msg { margin: 10px 0 0; font-size: 13px; border-radius: 9px; padding: 8px 11px; background: var(--good-soft); color: var(--good); }
 .license-msg.error { background: var(--bad-soft); color: var(--bad); }
 
+/* ---------------- upgrade options ---------------- */
+.upgrade-box {
+  margin-top: 14px; padding: 13px 14px; border-radius: 12px;
+  background: var(--brand-soft); border: 1px solid #d5ddfa;
+}
+.upgrade-head b { display: block; font-size: 13.5px; color: var(--brand-ink); }
+.upgrade-head span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink-2); }
+.buy-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+/* ---------------- resources ---------------- */
+.resources-card { margin-top: 14px; }
+.resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.resource-block p { margin: 4px 0 10px; font-size: 13px; color: var(--ink-2); }
+.resource-title { margin: 0 0 4px; font-size: 14px; color: var(--ink); }
+.print-head { display: none; }
+
 /* ---------------- toast ---------------- */
 .toast {
   position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px);
@@ -257,6 +287,7 @@ textarea { resize: vertical; min-height: 90px; }
 /* ---------------- footer ---------------- */
 .foot { margin-top: 28px; padding: 18px 0 30px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 12.5px; }
 .foot p { margin: 3px 0; }
+.foot a { color: var(--brand-ink); text-underline-offset: 3px; }
 
 /* ---------------- 반응형 ---------------- */
 @media (max-width: 720px) {
@@ -264,8 +295,12 @@ textarea { resize: vertical; min-height: 90px; }
   .hero { padding: 20px 0 18px; }
   .hero h1 { font-size: 20px; }
   .lead { font-size: 13px; }
+  .hero-side { width: 100%; align-items: stretch; }
+  .lang-switch { align-self: flex-end; }
   .plan-box { min-width: 0; width: 100%; display: flex; align-items: center; gap: 10px; }
   .plan-status { margin: 0; }
+  .resource-grid { grid-template-columns: 1fr; }
+  .buy-links .btn { flex: 1 1 auto; }
   .tabs { margin-top: -14px; gap: 6px; }
   .tab { padding: 9px 10px; }
   .tab b { font-size: 13px; }
@@ -284,7 +319,8 @@ textarea { resize: vertical; min-height: 90px; }
 }
 
 @media print {
-  .hero, .tabs, .actions, .license-card, .toast, .foot { display: none !important; }
+  .hero, .tabs, .actions, .license-card, .resources-card, .toast, .foot { display: none !important; }
   body { background: #fff; }
   .card, .result, .finding { box-shadow: none; }
+  .print-head { display: block; margin: 0 0 12px; font-size: 12.5px; color: var(--ink-3); }
 }
