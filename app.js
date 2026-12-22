@@ -245,7 +245,7 @@
       'footer.privacy': '모든 계산·스캔은 브라우저 안에서만 처리됩니다. 입력한 계약서·문의·가격은 서버로 보내지 않고, 이 기기의 브라우저 저장소에만 남습니다.',
       'footer.copyright': '© 2026 프리랜서·셀러 올인원 웹툴 · 문의 psh4092@gmail.com',
       'footer.gumroad': 'Gumroad 업데이트 구독',
-      'footer.kmong': '크몽 스토어 (23종)',
+      'footer.kmong': '크몽 스토어 (24종)',
       'footer.hub': '브랜드 허브'
     },
     en: {
@@ -433,7 +433,7 @@
       'footer.privacy': "Every calculation and scan runs in your browser. Contract text, inquiries, and prices are never uploaded and stay in this device's browser storage.",
       'footer.copyright': '© 2026 Freelancer & Seller Toolkit · Contact psh4092@gmail.com',
       'footer.gumroad': 'Gumroad updates',
-      'footer.kmong': 'Kmong store (23 services)',
+      'footer.kmong': 'Kmong store (24 services)',
       'footer.hub': 'Brand hub'
     }
   };
