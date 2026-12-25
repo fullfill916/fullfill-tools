@@ -275,6 +275,17 @@ a.btn.ghost:hover { border-color: #b9c1d2; background: #f8fafc; }
 .resource-title { margin: 0 0 4px; font-size: 14px; color: var(--ink); }
 .print-head { display: none; }
 
+/* ---------------- faq ---------------- */
+.faq-card { margin-top: 14px; }
+.faq-list { margin-top: 8px; display: grid; gap: 6px; }
+.faq-item { border-top: 1px solid var(--line); padding: 8px 0 2px; }
+.faq-item:first-child { border-top: 0; }
+.faq-item summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--ink); list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; float: right; color: var(--ink-3); font-weight: 400; }
+.faq-item[open] summary::after { content: '−'; }
+.faq-item p { margin: 6px 0 4px; font-size: 13px; color: var(--ink-2); }
+
 /* ---------------- toast ---------------- */
 .toast {
   position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px);
@@ -319,7 +330,7 @@ a.btn.ghost:hover { border-color: #b9c1d2; background: #f8fafc; }
 }
 
 @media print {
-  .hero, .tabs, .actions, .license-card, .resources-card, .toast, .foot { display: none !important; }
+  .hero, .tabs, .actions, .license-card, .resources-card, .faq-card, .toast, .foot { display: none !important; }
   body { background: #fff; }
   .card, .result, .finding { box-shadow: none; }
   .print-head { display: block; margin: 0 0 12px; font-size: 12.5px; color: var(--ink-3); }

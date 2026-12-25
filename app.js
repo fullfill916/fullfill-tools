@@ -246,7 +246,19 @@
       'footer.copyright': '© 2026 프리랜서·셀러 올인원 웹툴 · 문의 psh4092@gmail.com',
       'footer.gumroad': 'Gumroad 업데이트 구독',
       'footer.kmong': '크몽 스토어 (26종)',
-      'footer.hub': '브랜드 허브'
+      'footer.hub': '브랜드 허브',
+
+      'faq.title': '자주 묻는 질문',
+      'faq.q1': '무료로 쓸 수 있나요?',
+      'faq.a1': '네. 회원가입·설치 없이 브라우저에서 바로 쓸 수 있고, 하루 무료 한도(실마진 계산 10회 · 계약서 스캔 3회 · 견적 초안 2회) 안에서는 모두 무료입니다. 입력한 내용은 서버로 전송되지 않고 이 브라우저에만 저장됩니다.',
+      'faq.q2': '스마트스토어·쿠팡 수수료는 어떻게 계산하나요?',
+      'faq.a2': '스마트스토어 2.73% · 직접유입 0.91% · 쿠팡 10.8% 프리셋을 기본으로 제공하고, 직접입력으로 실제 수수료율을 넣을 수도 있습니다. 판매가·도매 원가·배송비에서 수수료와 부가세(일반과세 ÷11 또는 간이과세)를 뺀 순수익과 마진율을 바로 보여줍니다.',
+      'faq.q3': '계약서 스캐너는 어떤 위험조항을 찾아주나요?',
+      'faq.a3': '무제한 수정·시안 변경, 과도한 지체상금·손해배상, 일방적 해지, 지연 정산(Net-30 이상), 전면적 지식재산권 귀속 — 5가지 패턴을 찾아 원문에 표시하고 수정 요청 문구까지 만들어 줍니다. 참고용 도구이며 법률 자문이 아닙니다.',
+      'faq.q4': '견적 답장 초안은 어떻게 만들어지나요?',
+      'faq.a4': '고객 문의 내용을 붙여넣으면 예산·일정·작업 범위를 읽어 정리하고, 내 이름·단가·작업 기간·말투를 넣은 답장 초안을 만들어 복사할 수 있습니다.',
+      'faq.q5': '입력한 계약서·문의·가격은 어디로 저장되나요?',
+      'faq.a5': '모든 계산과 스캔은 브라우저 안에서만 처리되며 서버로 보내지 않습니다. 입력값과 결과는 이 기기의 브라우저 저장소에 남고, 결과는 PDF 리포트로 저장할 수 있습니다.'
     },
     en: {
       'meta.title': 'Freelancer & Seller Toolkit — Contract Scanner, Quote Draft & Real Margin Calculator',
@@ -434,7 +446,19 @@
       'footer.copyright': '© 2026 Freelancer & Seller Toolkit · Contact psh4092@gmail.com',
       'footer.gumroad': 'Gumroad updates',
       'footer.kmong': 'Kmong store (26 services)',
-      'footer.hub': 'Brand hub'
+      'footer.hub': 'Brand hub',
+
+      'faq.title': 'Frequently asked questions',
+      'faq.q1': 'Is it free?',
+      'faq.a1': 'Yes. It works in your browser with no signup or install, and everything is free within the daily limits (10 margin calculations, 3 contract scans, 2 quote drafts). What you type is never uploaded and stays in this browser only.',
+      'faq.q2': 'How are Smart Store and Coupang fees calculated?',
+      'faq.a2': 'Presets for Smart Store (2.73%), direct traffic (0.91%), and Coupang (10.8%) are built in, and you can enter your own rate. The tool subtracts platform fees and VAT from your sale price, wholesale cost, and shipping to show net profit and margin rate instantly.',
+      'faq.q3': 'What risky clauses does the contract scanner find?',
+      'faq.a3': 'It flags five patterns — unlimited revisions, excessive penalties, one-sided termination, delayed payment (Net-30+), and blanket IP assignment — highlights them in your text, and drafts a revision request. It is a reference tool, not legal advice.',
+      'faq.q4': 'How does the quote reply draft work?',
+      'faq.a4': 'Paste the client inquiry and it extracts the budget, timeline, and scope, then drafts a reply using your name, rate, delivery period, and tone, ready to copy.',
+      'faq.q5': 'Where is my contract text or inquiry stored?',
+      'faq.a5': 'Every calculation and scan runs locally in your browser and is never sent to a server. Inputs and results stay in this device\'s browser storage, and you can save a PDF report.'
     }
   };
 
